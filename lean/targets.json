@@ -24,6 +24,30 @@
           "value": "该猜想问第 6 节的矩阵族是否在每个等维二体系统中，都能给出余秩为一且达到极值双秩的 PPT 纠缠边缘态。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum dimension is three. The doubled alpha block is retained at that dimension, the doubled beta block starts at dimension four, and Section 4 confirms the resulting three-dimensional principal block. The root bound remains strict.",
+        "correspondence": {
+          "conclusion": "For each specified dimension, a nonzero Section 6 operator is PPT and excludes the forbidden pair of product vectors. The ordered ranks are n squared minus one and n squared minus two n plus three.",
+          "correspondence": "Paper indices begin at one and are translated to Fin n. Applying the first-factor transpose twice restores the original matrix. A nonzero positive representative gives a trace-one state by division by its positive trace.",
+          "definitions": "Pages 1 and 3 define the ordered bi-rank, range exclusion and first-factor transpose. Section 6 pages 10–11 give the unit phases, block sum for the transpose and Hermitian principal block.",
+          "hypotheses": "Every natural dimension at least three is allowed. The existential phases have unit norm, endpoint normalizations and distinct ratios for each increasing pair. The real root must be maximal, simple and strictly greater than one.",
+          "reviewer": "site-review-0xXQh7MOpa8OQ4LzUOvoFODaCCU0R43Rh63_4dfB268",
+          "scope": "The target states the nonemptiness witness through the simple-root construction. Openness is addressed separately on page 12. Theorem 6.3 gives numerical verification through dimension 1000 and the cited Full.result covers all dimensions at least three.",
+          "source_statement": "ArXiv:1903.10745v2, Section 6, page 13, Conjecture 6.4, also stated in the last paragraph on the subject in the Introduction on page 2."
+        },
+        "dependencies": "The source definitions occur on pages 1 and 3–5 and the construction on pages 10–12. The frozen target imports Mathlib and defines its operators directly. The proof citation uses the fixed TrureTuring Full.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The square system is the tensor product of two complex n-dimensional spaces. Matrices use two Fin n coordinates for each row and column, phase and product vectors use complex components, and determinant roots range over the reals.",
+        "evidence": {
+          "audit_sha256": "f0031bcda7bba83ad079c47b234d949f03608e9d271eeba6b6f2d21d2bccf32e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "010e01acbd90fa92ad2a59b5988e324ebcd053442e120abb43ccecdfec90d263"
+        },
+        "nonvacuity": "The target includes all natural dimensions from three upward, requires an actual determinant zero and two exact positive ranks, and explicitly requires a nonzero operator before normalization.",
+        "preparer": "site-publication-06ea7bc7df57ccbe0ef045aefb163307c4f94de2",
+        "reviewer": "site-review-0xXQh7MOpa8OQ4LzUOvoFODaCCU0R43Rh63_4dfB268",
+        "source_sha256": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8",
+        "target_digest": "ea9a49d6473ac936ae433dfaa1176bce486cf99986c1cd2cbb36a251564019f3"
+      },
       "source": {
         "authors": [
           "Jinwon Choi",
@@ -36,7 +60,7 @@
         "revision": "06ea7bc7df57ccbe0ef045aefb163307c4f94de2",
         "sha256": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea9a49d6473ac936ae433dfaa1176bce486cf99986c1cd2cbb36a251564019f3"
     }
   }

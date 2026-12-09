@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180845-1C30-choi-kiem-kye-2020-maximal-birank-edge-states",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, show that the open set of phase parameters for the construction in §6 is nonempty. Specifically, exhibit admissible $\\alpha,\\beta$ such that at the largest real root $\\hat r>1$ of $\\det D_n^{\\alpha,\\beta}(r)$ the constructed operator $\\rho$ is a PPT entangled edge state and has\n$$\n\\bigl(\\operatorname{rank}\\rho,\\operatorname{rank}\\rho^\\Gamma\\bigr)\n    = (n^2-1,n^2-2n+3).\n$$\nThe Lean target records a witness with a simple largest root and uses a nonzero positive operator as the representative of the state.",
+          "title": "Choi–Kiem–Kye Conjecture 6.4 on PPT edge states of maximal bi-rank",
+          "value": "The conjecture tests whether the Section 6 family attains the extremal bi-rank for corank-one PPT entangled edge states in every square bipartite dimension."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 3$，第 6 节构造中满足要求的相位参数形成的开集非空。具体地，找出满足下列条件的 $\\alpha,\\beta$，使得在 $\\det D_n^{\\alpha,\\beta}(r)$ 的最大实根 $\\hat r>1$ 处，构造所得的 $\\rho$ 是 PPT 纠缠边缘态，且\n$$\n\\bigl(\\operatorname{rank}\\rho,\\operatorname{rank}\\rho^\\Gamma\\bigr)\n    = (n^2-1,n^2-2n+3).\n$$\nLean 目标给出的见证要求最大根为单根，并以非零正半定算子代表该态。",
+          "title": "Choi–Kiem–Kye 猜想 6.4：最大双秩的 PPT 纠缠边缘态",
+          "value": "该猜想问第 6 节的矩阵族是否在每个等维二体系统中，都能给出余秩为一且达到极值双秩的 PPT 纠缠边缘态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jinwon Choi",
+          "Young-Hoon Kiem",
+          "Seung-Hyeok Kye"
+        ],
+        "locator": "§6, p. 13, Conjecture 6.4. The construction is on pp. 10–11 and the discussion of openness is on p. 12.",
+        "path": "README.md",
+        "prior_credit": "Choi, Kiem and Kye gave the Section 6 family and verified existence for $3\\le n\\le1000$ by numerical checks in Theorem 6.3. The cited TrureTuring declaration Full.result supplies admissible parameters and the exact ranks for every $n\\ge3$.",
+        "revision": "06ea7bc7df57ccbe0ef045aefb163307c4f94de2",
+        "sha256": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8"
+      },
+      "state": "preparing",
+      "target_digest": "ea9a49d6473ac936ae433dfaa1176bce486cf99986c1cd2cbb36a251564019f3"
+    }
+  }
 }

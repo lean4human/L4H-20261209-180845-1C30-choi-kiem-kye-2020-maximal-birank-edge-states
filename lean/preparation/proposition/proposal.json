@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$, show that the open set of phase parameters for the construction in §6 is nonempty.",
+      "id": "dimension-and-existence",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → ∃ (a b : Fin n → ℂ) (r : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The phase vectors $\\alpha,\\beta\\in\\mathbb C^n$ have $|\\alpha_i|=|\\beta_i|=1$, $\\alpha_1=\\beta_n=1$, and $\\alpha_i^{-1}\\alpha_j\\ne\\beta_i^{-1}\\beta_j$ for all $1\\le i<j\\le n$.",
+      "id": "admissible-phases",
+      "lean_fragment": "(∀ i, ‖a i‖ = 1 ∧ ‖b i‖ = 1) ∧\n    ckk64PhaseAt a 1 = 1 ∧ ckk64PhaseAt b n = 1 ∧\n    ∀ i j : Fin n, i < j → (a i)⁻¹ * a j ≠ (b i)⁻¹ * b j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form $\\rho^\\Gamma$ from the blocks (i)–(viii) on p. 10 of §6, with diagonal block $r I_n$ on $e_i\\otimes e_i$. Use the first-factor partial transpose $\\Gamma$ to form $\\rho=(\\rho^\\Gamma)^\\Gamma$. The matrix $D_n^{\\alpha,\\beta}(r)$ is the principal block of $\\rho$ on those same diagonal basis vectors, given in §6(v) on p. 11.",
+      "id": "section-six-matrices",
+      "lean_fragment": "def ckk64PartialTranspose {n : ℕ} (A : CKK64Matrix n) : CKK64Matrix n :=\n  fun (i, j) (k, l) => A (k, j) (i, l)\n\nnoncomputable def ckk64Rho {n : ℕ} (a b : Fin n → ℂ) (r : ℝ) : CKK64Matrix n :=\n  ckk64PartialTranspose (ckk64RhoGamma a b r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target records a witness with a simple largest root and uses a nonzero positive operator as the representative of the state.",
+      "id": "largest-simple-root",
+      "lean_fragment": "ckk64Admissible a b ∧ ckk64LargestRoot a b r ∧ ckk64SimpleRoot a b r ∧ 1 < r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "PPT means that both $\\rho$ and $\\rho^\\Gamma$ are positive semidefinite. The edge criterion excludes nonzero $x,y\\in\\mathbb C^n$ with $x\\otimes y\\in\\operatorname{im}\\rho$ and $\\overline{x}\\otimes y\\in\\operatorname{im}\\rho^\\Gamma$. Dividing a nonzero positive semidefinite operator by its trace preserves both ranks and both ranges.",
+      "id": "ppt-edge-and-normalization",
+      "lean_fragment": "ckk64PPT (ckk64Rho a b r) ∧ ckk64Edge (ckk64Rho a b r) ∧ ckk64Rho a b r ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(\\operatorname{rank}\\rho,\\operatorname{rank}\\rho^\\Gamma\\bigr)\n    = (n^2-1,n^2-2n+3).",
+      "id": "ordered-birank",
+      "lean_fragment": "Matrix.rank (ckk64Rho a b r) = n * n - 1 ∧\n    Matrix.rank (ckk64PartialTranspose (ckk64Rho a b r)) = n * n - 2 * n + 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06ea7bc7df57ccbe0ef045aefb163307c4f94de2",
+  "reading": {
+    "en": {
+      "contribution": "The target seeks a Section 6 witness in each dimension at least three, with admissible phases, a simple largest real determinant root above one, and the prescribed PPT edge and rank properties.",
+      "credit": "Jinwon Choi, Young-Hoon Kiem and Seung-Hyeok Kye proposed Conjecture 6.4 in the cited 2020 version and report finite numerical verification in Theorem 6.3. TrureTuring Full.result supplies the all-dimension Lean witness.",
+      "motivation": "Corank one and partial transpose corank two n minus three give the extremal ordered bi-rank for corank-one PPT entangled edge states in the square bipartite system.",
+      "statement": "For every integer $n\\ge 3$, show that the open set of phase parameters for the construction in §6 is nonempty. Specifically, exhibit admissible $\\alpha,\\beta$ such that at the largest real root $\\hat r>1$ of $\\det D_n^{\\alpha,\\beta}(r)$ the constructed operator $\\rho$ is a PPT entangled edge state and has\n$$\n\\bigl(\\operatorname{rank}\\rho,\\operatorname{rank}\\rho^\\Gamma\\bigr)\n    = (n^2-1,n^2-2n+3).\n$$\nThe Lean target records a witness with a simple largest root and uses a nonzero positive operator as the representative of the state.",
+      "title": "Choi–Kiem–Kye Conjecture 6.4 on PPT edge states of maximal bi-rank"
+    },
+    "zh": {
+      "contribution": "对每个至少为三的维数，目标给出第 6 节构造的相位见证及大于一的最大实单根，并精确要求 PPT、边缘条件、非零性和两项秩。",
+      "credit": "Jinwon Choi、Young-Hoon Kiem 和 Seung-Hyeok Kye 在所引 2020 年版本中提出猜想 6.4，并在定理 6.3 报告有限维数范围的数值验证。TrureTuring 的 Full.result 给出覆盖全部维数的 Lean 见证。",
+      "motivation": "在等维二体系统中，原算子余秩为一且部分转置余秩为二倍维数减三，对应余秩一的 PPT 纠缠边缘态的极值双秩。",
+      "statement": "证明对每个整数 $n\\ge 3$，第 6 节构造中满足要求的相位参数形成的开集非空。具体地，找出满足下列条件的 $\\alpha,\\beta$，使得在 $\\det D_n^{\\alpha,\\beta}(r)$ 的最大实根 $\\hat r>1$ 处，构造所得的 $\\rho$ 是 PPT 纠缠边缘态，且\n$$\n\\bigl(\\operatorname{rank}\\rho,\\operatorname{rank}\\rho^\\Gamma\\bigr)\n    = (n^2-1,n^2-2n+3).\n$$\nLean 目标给出的见证要求最大根为单根，并以非零正半定算子代表该态。",
+      "title": "Choi–Kiem–Kye 猜想 6.4：最大双秩的 PPT 纠缠边缘态"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180845-1C30-choi-kiem-kye-2020-maximal-birank-edge-states",
+  "review_scope": {
+    "boundary_cases": "The minimum dimension is three. The doubled alpha block is retained at that dimension, the doubled beta block starts at dimension four, and Section 4 confirms the resulting three-dimensional principal block. The root bound remains strict.",
+    "correspondence": {
+      "conclusion": "For each specified dimension, a nonzero Section 6 operator is PPT and excludes the forbidden pair of product vectors. The ordered ranks are n squared minus one and n squared minus two n plus three.",
+      "correspondence": "Paper indices begin at one and are translated to Fin n. Applying the first-factor transpose twice restores the original matrix. A nonzero positive representative gives a trace-one state by division by its positive trace.",
+      "definitions": "Pages 1 and 3 define the ordered bi-rank, range exclusion and first-factor transpose. Section 6 pages 10–11 give the unit phases, block sum for the transpose and Hermitian principal block.",
+      "hypotheses": "Every natural dimension at least three is allowed. The existential phases have unit norm, endpoint normalizations and distinct ratios for each increasing pair. The real root must be maximal, simple and strictly greater than one.",
+      "reviewer": "site-review-0xXQh7MOpa8OQ4LzUOvoFODaCCU0R43Rh63_4dfB268",
+      "scope": "The target states the nonemptiness witness through the simple-root construction. Openness is addressed separately on page 12. Theorem 6.3 gives numerical verification through dimension 1000 and the cited Full.result covers all dimensions at least three.",
+      "source_statement": "ArXiv:1903.10745v2, Section 6, page 13, Conjecture 6.4, also stated in the last paragraph on the subject in the Introduction on page 2."
+    },
+    "dependencies": "The source definitions occur on pages 1 and 3–5 and the construction on pages 10–12. The frozen target imports Mathlib and defines its operators directly. The proof citation uses the fixed TrureTuring Full.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The square system is the tensor product of two complex n-dimensional spaces. Matrices use two Fin n coordinates for each row and column, phase and product vectors use complex components, and determinant roots range over the reals.",
+    "nonvacuity": "The target includes all natural dimensions from three upward, requires an actual determinant zero and two exact positive ranks, and explicitly requires a nonzero operator before normalization.",
+    "preparer": "site-publication-06ea7bc7df57ccbe0ef045aefb163307c4f94de2",
+    "reviewer": "site-review-0xXQh7MOpa8OQ4LzUOvoFODaCCU0R43Rh63_4dfB268",
+    "source_sha256": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8",
+    "target_digest": "ea9a49d6473ac936ae433dfaa1176bce486cf99986c1cd2cbb36a251564019f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jinwon Choi",
+      "Young-Hoon Kiem",
+      "Seung-Hyeok Kye"
+    ],
+    "locator": "§6, p. 13, Conjecture 6.4. The construction is on pp. 10–11 and the discussion of openness is on p. 12.",
+    "path": "README.md",
+    "prior_credit": "Choi, Kiem and Kye gave the Section 6 family and verified existence for $3\\le n\\le1000$ by numerical checks in Theorem 6.3. The cited TrureTuring declaration Full.result supplies admissible parameters and the exact ranks for every $n\\ge3$.",
+    "revision": "06ea7bc7df57ccbe0ef045aefb163307c4f94de2",
+    "sha256": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8"
+  },
+  "source_digest": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8",
+  "sources": {
+    "README.md": {
+      "sha256": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexConjugate ComplexOrder\n\nabbrev CKK64Matrix (n : ℕ) := Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ\n\n/-- Read a paper index, which starts at 1, from a zero-based phase vector. -/\nnoncomputable def ckk64PhaseAt {n : ℕ} (a : Fin n → ℂ) (j : ℕ) : ℂ :=\n  if h : j - 1 < n then a ⟨j - 1, h⟩ else 1\n\n/-- Entries of the paper's cycle block, including its size-two version. -/\nnoncomputable def ckk64PEntry (d : ℕ) (z : ℕ → ℂ) (i j : ℕ) : ℂ :=\n  if i = j then (if d = 2 then 1 else 2)\n  else if j = i + 1 then z j / z i\n  else if i = j + 1 then z j / z i\n  else if i = 0 ∧ j + 1 = d then z j\n  else if j = 0 ∧ i + 1 = d then (z i)⁻¹\n  else 0\n\ndef ckk64AlphaUpper (k : ℕ) : List (ℕ × ℕ) :=\n  (List.range (k / 2)).map fun j => (j + 1, k - j)\n\ndef ckk64BetaUpper (n l : ℕ) : List (ℕ × ℕ) :=\n  (List.range ((n - l + 1) / 2)).map fun j => (l + j, n - j)\n\ndef ckk64BlockIndices (upper : List (ℕ × ℕ)) : List (ℕ × ℕ) :=\n  upper ++ upper.reverse.map Prod.swap\n\nnoncomputable def ckk64BlockPhase {n : ℕ} (a : Fin n → ℂ)\n    (upper : List (ℕ × ℕ)) (j : ℕ) : ℂ :=\n  if j < upper.length then 1\n  else\n    match (ckk64BlockIndices upper)[j]? with\n    | some p => (ckk64PhaseAt a p.2)⁻¹ * ckk64PhaseAt a p.1\n    | none => 1\n\nnoncomputable def ckk64BlockEntry {n : ℕ} (a : Fin n → ℂ)\n    (upper : List (ℕ × ℕ)) (scale : ℂ) (row col : Fin n × Fin n) : ℂ :=\n  let indices := ckk64BlockIndices upper\n  let rr := (row.1.val + 1, row.2.val + 1)\n  let cc := (col.1.val + 1, col.2.val + 1)\n  if rr ∈ indices ∧ cc ∈ indices then\n    scale * ckk64PEntry indices.length (ckk64BlockPhase a upper)\n      (indices.idxOf rr) (indices.idxOf cc)\n  else 0\n\n/-- The direct sum of blocks defining the partial transpose in Section 6. -/\nnoncomputable def ckk64RhoGamma {n : ℕ} (a b : Fin n → ℂ) (r : ℝ) : CKK64Matrix n :=\n  fun row col =>\n    (if row.1 = row.2 ∧ row = col then (r : ℂ) else 0)\n      + ckk64BlockEntry a [(1, 2)] 1 row col\n      + ckk64BlockEntry a [(1, 3)] 2 row col\n      + (∑ k ∈ Finset.range (n + 1),\n          if 4 ≤ k then ckk64BlockEntry a (ckk64AlphaUpper k) 1 row col else 0)\n      + (∑ l ∈ Finset.range (n + 1),\n          if 2 ≤ l ∧ l + 3 ≤ n then ckk64BlockEntry b (ckk64BetaUpper n l) 1 row col else 0)\n      + (if 3 < n then ckk64BlockEntry b [(n - 2, n)] 2 row col else 0)\n      + ckk64BlockEntry b [(n - 1, n)] 1 row col\n\ndef ckk64PartialTranspose {n : ℕ} (A : CKK64Matrix n) : CKK64Matrix n :=\n  fun (i, j) (k, l) => A (k, j) (i, l)\n\nnoncomputable def ckk64Rho {n : ℕ} (a b : Fin n → ℂ) (r : ℝ) : CKK64Matrix n :=\n  ckk64PartialTranspose (ckk64RhoGamma a b r)\n\n/-- The principal block of the constructed operator on the diagonal basis vectors. -/\nnoncomputable def ckk64D {n : ℕ} (a b : Fin n → ℂ) (r : ℝ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun i j =>\n    if i = j then (r : ℂ)\n    else if i.val = 0 then (if j.val = 2 then 2 else 1) * conj (a j)\n    else if j.val = 0 then (if i.val = 2 then 2 else 1) * a i\n    else if j.val + 1 = n then (if i.val + 3 = n then 2 else 1) * b i\n    else if i.val + 1 = n then (if j.val + 3 = n then 2 else 1) * conj (b j)\n    else if i.val + 1 = j.val ∨ j.val + 1 = i.val ∨ i.val + 2 = j.val ∨ j.val + 2 = i.val then\n      if i.val + j.val + 1 ≤ n then a i * conj (a j) else b i * conj (b j)\n    else 0\n\nnoncomputable def ckk64Tensor {n : ℕ} (x y : Fin n → ℂ) : (Fin n × Fin n) → ℂ :=\n  fun ij => Matrix.vecMulVec x y ij.1 ij.2\n\ndef ckk64InRange {n : ℕ} (A : CKK64Matrix n) (v : (Fin n × Fin n) → ℂ) : Prop :=\n  v ∈ LinearMap.range A.mulVecLin\n\ndef ckk64PPT {n : ℕ} (A : CKK64Matrix n) : Prop :=\n  A.PosSemidef ∧ (ckk64PartialTranspose A).PosSemidef\n\ndef ckk64Edge {n : ℕ} (A : CKK64Matrix n) : Prop :=\n  ∀ x y : Fin n → ℂ, x ≠ 0 → y ≠ 0 →\n    ¬ (ckk64InRange A (ckk64Tensor x y) ∧\n      ckk64InRange (ckk64PartialTranspose A) (ckk64Tensor (fun i => conj (x i)) y))\n\ndef ckk64Admissible {n : ℕ} (a b : Fin n → ℂ) : Prop :=\n  (∀ i, ‖a i‖ = 1 ∧ ‖b i‖ = 1) ∧\n    ckk64PhaseAt a 1 = 1 ∧ ckk64PhaseAt b n = 1 ∧\n    ∀ i j : Fin n, i < j → (a i)⁻¹ * a j ≠ (b i)⁻¹ * b j\n\ndef ckk64LargestRoot {n : ℕ} (a b : Fin n → ℂ) (r : ℝ) : Prop :=\n  (ckk64D a b r).det = 0 ∧ ∀ s : ℝ, (ckk64D a b s).det = 0 → s ≤ r\n\ndef ckk64SimpleRoot {n : ℕ} (a b : Fin n → ℂ) (r : ℝ) : Prop :=\n  ∃ d : ℝ, d ≠ 0 ∧ HasDerivAt (fun s : ℝ => (ckk64D a b s).det.re) d r\n\n/-- The nonemptiness in Choi–Kiem–Kye Conjecture 6.4, using the Section 6 construction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∃ (a b : Fin n → ℂ) (r : ℝ),\n    ckk64Admissible a b ∧ ckk64LargestRoot a b r ∧ ckk64SimpleRoot a b r ∧ 1 < r ∧\n    ckk64PPT (ckk64Rho a b r) ∧ ckk64Edge (ckk64Rho a b r) ∧ ckk64Rho a b r ≠ 0 ∧\n    Matrix.rank (ckk64Rho a b r) = n * n - 1 ∧\n    Matrix.rank (ckk64PartialTranspose (ckk64Rho a b r)) = n * n - 2 * n + 3\n",
+    "state": "preparing",
+    "target_digest": "ea9a49d6473ac936ae433dfaa1176bce486cf99986c1cd2cbb36a251564019f3"
+  },
+  "target_id": "proposition"
+}

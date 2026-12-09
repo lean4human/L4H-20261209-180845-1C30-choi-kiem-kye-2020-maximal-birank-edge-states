@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The implication includes n equal to three. The lower bound makes integer dimensions in the manuscript and natural dimensions in Lean equivalent.",
+      "clause": "dimension-and-existence",
+      "conclusion": "The existential conclusion gives a member of the successful parameter locus for each allowed dimension.",
+      "definitions": "A function from Fin n to the complex numbers represents a length n phase vector in the square bipartite system.",
+      "dependencies": "The construction uses the phase and matrix definitions unpacked in the other clauses. The paper addresses openness on page twelve.",
+      "hypotheses": "The only external hypothesis on the dimension is that n is at least three. Admissibility and the root conditions are properties of the witnesses.",
+      "nonvacuity": "The domain contains every natural dimension from three onward, and the witnesses must meet all matrix, root and rank requirements simultaneously.",
+      "quantifiers": "The dimension is universal and the two phase vectors and one real root are existential inside each dimension.",
+      "scope_and_credit": "The existence direction is Choi, Kiem and Kye’s Conjecture 6.4 on page thirteen. The Lean target expresses the nonemptiness witness from Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension bound puts indices one and n in range, so the fallback in ckk64PhaseAt has no effect at these endpoints.",
+      "clause": "admissible-phases",
+      "conclusion": "Any witness consists of phases with unequal ratios in the specified order for every pair required by equation (8).",
+      "definitions": "Paper index j is represented by the Fin value j minus one. Complex norm is the modulus and inversion is scalar inversion.",
+      "dependencies": "Equation (8) on page five and Lemma 3.3 use all pairs. The Section 6 normalization and ratios are stated on page ten.",
+      "hypotheses": "Both normalizations are imposed at the indicated endpoints, while every component of both vectors must have unit modulus.",
+      "nonvacuity": "Unit norm ensures that every component used in a ratio is nonzero, so totalized complex inversion agrees with the paper ratio.",
+      "quantifiers": "Both unit norm conditions apply at every index. The ratio condition applies to every strictly increasing pair of indices.",
+      "scope_and_credit": "The paper’s conjecture lists both complete vectors. The paragraph on page twelve lists a chart omitting beta one, which does not enter the blocks but is covered by the admissibility tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to three the alpha block on the pair (1, 3) keeps its factor of two, and the doubled beta block appears only above dimension three. Section 4 gives the same small matrix.",
+      "clause": "section-six-matrices",
+      "conclusion": "The partial transpose of ckk64Rho is the defined block sum. Its second transpose is ckk64Rho, whose diagonal-basis compression has entries ckk64D.",
+      "definitions": "The entry formula swaps the first coordinates of row and column. The block phases and reversed pair list put each cycle block in the source basis order.",
+      "dependencies": "The size two block follows page four and the larger even cycle blocks follow equation (3). Section 6 pages ten and eleven fix their placements and the principal block.",
+      "hypotheses": "Unit phases convert conjugates into inverses. The normalizations at alpha one and beta n give the simplified first and last rows of the principal block.",
+      "nonvacuity": "The r identity block has exactly n diagonal-basis indices. The unequal-coordinate pairs are partitioned by the block lists, which also determine the zero entries between blocks.",
+      "quantifiers": "Each full matrix is indexed by ordered pairs of Fin n elements. The principal block uses all pairs with equal coordinates.",
+      "scope_and_credit": "The encoding uses the paper’s first-factor convention and the block definitions at the lower dimension where the generic picture of the last column overlaps the first row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes r equal to one. A repeated largest root fails the recorded simple-root witness condition.",
+      "clause": "largest-simple-root",
+      "conclusion": "The operator is evaluated at an actual simple maximal real root of the determinant polynomial for the chosen phases.",
+      "definitions": "The determinant of the Hermitian principal block is real on real input. A nonzero derivative of its real part is the simple-root condition.",
+      "dependencies": "The principal block on page eleven and the r bound in item (vii) on page ten identify the polynomial and the admissible root interval.",
+      "hypotheses": "The target requires the determinant itself to vanish, the root to be simple, and the root to be strictly greater than one.",
+      "nonvacuity": "The maximality test cannot hold by vacuity, because the same definition explicitly requires a determinant zero at the exhibited radius.",
+      "quantifiers": "One real root is chosen for each witness, and every real zero of that same determinant is bounded above by it.",
+      "scope_and_credit": "Proposition 6.1 and the following openness discussion explain the source regime used for this simple-root witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs involving a zero factor are outside the criterion. A nonzero positive semidefinite matrix has strictly positive trace.",
+      "clause": "ppt-edge-and-normalization",
+      "conclusion": "The prohibited pair is exactly the paper’s range criterion for an edge state. Conjugation is applied to x in the second membership.",
+      "definitions": "The tensor coordinates are products of entries of x and y. The ranges are images of the respective matrix multiplication maps.",
+      "dependencies": "The edge criterion on page one and the first-factor partial transpose on page three identify the two maps and the partial conjugate.",
+      "hypotheses": "The operator and its first-factor partial transpose must both be positive semidefinite. The operator must be nonzero.",
+      "nonvacuity": "The nonzero requirement and positive first rank require a genuine state representative. Scaling by the reciprocal trace preserves both images and ranks.",
+      "quantifiers": "For every pair of complex vectors with both factors nonzero the two range memberships cannot hold simultaneously.",
+      "scope_and_credit": "The authors’ state convention is recovered by trace normalization. The Lean witness uses an unnormalized operator and the equivalent range exclusion for entanglement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair in dimension three is (8, 6) and in dimension four is (15, 11), consistent with the source examples.",
+      "clause": "ordered-birank",
+      "conclusion": "The first equality concerns the operator itself and the second concerns its partial transpose, with both ranks fixed exactly.",
+      "definitions": "The ambient matrix size is n squared. These two ranks therefore express corank one and corank two n minus three.",
+      "dependencies": "The source defines the ordering of bi-rank on pages one and two, gives the partial transpose corank on page eleven, and states the pair in Conjecture 6.4.",
+      "hypotheses": "The dimension bound ensures that n squared is at least two n, so the natural subtractions agree with the integer formulas.",
+      "nonvacuity": "Both ranks are positive and within the ambient dimension throughout the domain, so the equalities exclude degenerate zero matrices.",
+      "quantifiers": "The two rank equalities hold on the same witnessed operator in each dimension and in the order specified for bi-rank.",
+      "scope_and_credit": "The authors report numerical verification through dimension one thousand in Theorem 6.3. The fixed TrureTuring theorem has the full dimension range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "010e01acbd90fa92ad2a59b5988e324ebcd053442e120abb43ccecdfec90d263",
+  "repository": "lean4human/L4H-20261209-180845-1C30-choi-kiem-kye-2020-maximal-birank-edge-states",
+  "reviewer_operation": "site-review-0xXQh7MOpa8OQ4LzUOvoFODaCCU0R43Rh63_4dfB268",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover every external quantifier, admissibility constraint, construction, root requirement, PPT and edge obligation, nonzero state representative and ordered rank conclusion in the frozen request. Section 4 and Section 6 fix the overlapping principal-block entries at dimension three. The cited source presents openness after Proposition 6.1 on page 12. The Lean declaration encodes nonemptiness by the witness and records the simple-root regime explicitly. The independent questions in Sections 1, 2 and 7 have separate scopes.",
+  "source_digest": "8ad1dae991c3852a8da55a7ba4b935d52dbd2dcd96cecca2f02c2519dd7855d8",
+  "target_id": "proposition"
+}
